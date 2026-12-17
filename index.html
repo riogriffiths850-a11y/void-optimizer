@@ -17,7 +17,18 @@
     .topbar{position:sticky;top:0;z-index:20;border-bottom:1px solid #ffffff10;background:#090909d9;backdrop-filter:blur(18px)}
     .nav{display:flex;align-items:center;justify-content:space-between;min-height:76px}
     .brand{display:flex;align-items:center;gap:11px}.brand-mark{display:grid;place-items:center;width:37px;height:37px;border:1px solid #d7bb7b6b;border-radius:12px;background:linear-gradient(145deg,#d7bb7b25,#d7bb7b05);color:var(--gold-bright);font-size:19px;font-weight:850;box-shadow:0 0 25px #d7bb7b14}.brand-name{display:grid;gap:1px}.brand-name strong{font-size:14px;letter-spacing:.19em}.brand-name small{color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.24em}
-    .nav-links{display:flex;align-items:center;gap:31px;color:#c4c0b7;font-size:13px}.nav-links a:hover{color:var(--gold-bright)}
+    .nav-links{display:flex;align-items:center;gap:14px;color:#c4c0b7;font-size:13px}.nav-links a:hover{color:var(--gold-bright)}
+    .topbar{transition:background .3s,box-shadow .3s,border-color .3s}.topbar .nav{transition:min-height .3s cubic-bezier(.22,1,.36,1)}
+    .topbar.scrolled{background:#090909f2;border-bottom-color:#d7bb7b1f;box-shadow:0 12px 32px #00000070}.topbar.scrolled .nav{min-height:64px}
+    .nav-group{display:flex;align-items:center;gap:2px;padding:4px;border:1px solid #ffffff12;border-radius:999px;background:#ffffff05}
+    .nav-group a{padding:8px 15px;border-radius:999px;color:#c4c0b7;transition:color .25s,background .25s,box-shadow .25s}
+    .nav-group a:hover{color:var(--text);background:#ffffff0a}
+    .nav-group a[aria-current="true"]{color:var(--gold-bright);background:#d7bb7b14;box-shadow:inset 0 0 0 1px #d7bb7b33}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .nav-discord{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid #ffffff1f;border-radius:999px;background:#ffffff05;color:var(--text);font-size:12px;font-weight:700;letter-spacing:.025em;transition:border-color .3s,background .3s,color .3s,transform .3s}
+    .nav-discord svg{width:17px;height:17px;flex:none;fill:currentColor}
+    .nav-discord:hover{border-color:#d7bb7b66;background:#d7bb7b10;color:var(--gold-bright);transform:translateY(-1px)}
+    @media(max-width:980px) and (min-width:681px){.nav-group a{padding:8px 11px}.nav-discord{padding:10px 13px}.nav-discord-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
     .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:10px 17px;border:1px solid #ffffff20;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.025em;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
     .nav-cta{border-color:#d7bb7b42;color:var(--gold-bright);background:#d7bb7b0b}.nav-cta:hover,.button-secondary:hover{border-color:#d7bb7b88;background:#d7bb7b14}.button:hover{transform:translateY(-2px)}
     .button-primary{border-color:#e4c982;color:#16130c;background:linear-gradient(135deg,#ead395,#c3a45d);box-shadow:0 10px 28px #ad8e4d2c}.button-primary:hover{background:linear-gradient(135deg,#f2dfa8,#d2b36b);box-shadow:0 12px 36px #ad8e4d45}
@@ -99,7 +110,8 @@
     .goal-focus span{font-size:11px;color:#f0ece4;padding:6px 10px}
     .goal-actions .button{min-height:42px;font-size:12px}.goal-safety{font-size:11px;color:#c0bcb4}
     .goal-disclaimer{font-size:12px;color:#b7b2a8}.more-profiles-label{font-size:13px}.more-profiles-label small{font-size:11px;color:#b7b2a8}
-    @media(max-width:680px){.hero-copy{font-size:15px}.section-head p,.story p{font-size:15px}.goal-heading h3{font-size:21px}.goal-heading p{font-size:13px}.goal-choice-copy small{font-size:11px}.goal-disclaimer{font-size:11px}}</style>
+    @media(max-width:680px){.hero-copy{font-size:15px}.section-head p,.story p{font-size:15px}.goal-heading h3{font-size:21px}.goal-heading p{font-size:13px}.goal-choice-copy small{font-size:11px}.goal-disclaimer{font-size:11px}}
+    @media(max-width:680px){.topbar:has(.nav-links.open){backdrop-filter:none;background:var(--bg)}.nav-links.open{background:var(--bg);box-shadow:0 24px 40px #000000b3}.topbar.scrolled .nav{min-height:68px}.nav-group,.nav-actions{flex-direction:column;align-items:stretch;gap:0;padding:0;border:0;background:none}.nav-group a{padding:13px 10px;border-radius:12px}.nav-actions{gap:8px;margin-top:10px}.nav-links .nav-actions .nav-cta{margin-top:0}.nav-discord{padding:12px}}</style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -107,7 +119,13 @@
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="brand" href="#top" aria-label="VOID Optimiser home"><span class="brand-mark" aria-hidden="true">V</span><span class="brand-name"><strong>VOID</strong><small>OPTIMISER</small></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span>Menu</span><span aria-hidden="true">☰</span></button>
-      <div class="nav-links" id="nav-links"><a href="#profiles">Profiles</a><a href="#catalogue">Catalogue</a><a href="#approach">How it works</a><a href="#faq">FAQ</a><a class="nav-cta" href="VOID_Optimiser_Preview_Only_0.1.html" target="_blank" rel="noopener">Open preview <span aria-hidden="true">↗</span></a></div>
+      <div class="nav-links" id="nav-links">
+        <div class="nav-group"><a href="#profiles">Profiles</a><a href="#catalogue">Catalogue</a><a href="#approach">How it works</a><a href="#faq">FAQ</a></div>
+        <div class="nav-actions">
+          <a class="nav-discord" href="https://discord.gg/bTVWecEQXG" target="_blank" rel="noopener" aria-label="Join the VOID Discord (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span class="nav-discord-label">Discord</span></a>
+          <a class="nav-cta" href="VOID_Optimiser_Preview_Only_0.1.html" target="_blank" rel="noopener">Open preview <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </nav>
   </header>
   <main id="top">
@@ -178,6 +196,13 @@
     const menuButton=document.querySelector('.menu-toggle');
     const navLinks=document.querySelector('.nav-links');
     menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!open));navLinks.classList.toggle('open',!open)});
+navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menuButton.setAttribute('aria-expanded','false');navLinks.classList.remove('open')}));
+const topbar=document.querySelector('.topbar');
+const updateTopbar=()=>topbar.classList.toggle('scrolled',window.scrollY>12);
+updateTopbar();window.addEventListener('scroll',updateTopbar,{passive:true});
+const sectionLinks=[...document.querySelectorAll('.nav-group a[href^="#"]')];
+const trackedSections=sectionLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window&&trackedSections.length){const spy=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;sectionLinks.forEach(link=>{if(link.getAttribute('href')==='#'+entry.target.id)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current')})})},{rootMargin:'-45% 0px -50% 0px'});trackedSections.forEach(section=>spy.observe(section))}
     navLinks.addEventListener('click',event=>{if(event.target.closest('a')){menuButton.setAttribute('aria-expanded','false');navLinks.classList.remove('open')}});
     const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(!reduceMotion&&'IntersectionObserver' in window){const revealTargets=document.querySelectorAll('.stats,.profile-comparison,.profile-card,.catalogue,.step,.faq-list details,.closing-card');const revealObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}})},{threshold:.12,rootMargin:'0px 0px -28px 0px'});revealTargets.forEach((item,index)=>{item.style.setProperty('--reveal-delay',((index%4)*55)+'ms');item.classList.add('reveal-ready');revealObserver.observe(item)})}
