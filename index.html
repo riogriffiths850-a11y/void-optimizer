@@ -32,6 +32,14 @@
     .release-date-dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--gold-bright);box-shadow:0 0 12px #d7bb7b99}
     .release-date-label{color:#c4c0b8;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
     .release-date time{color:var(--gold-bright);font-size:14px;font-weight:600;letter-spacing:.01em}
+    .countdown{display:flex;align-items:stretch;gap:6px;width:max-content;max-width:100%;margin-top:9px}
+    .countdown-unit{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:9px 10px 8px;border:1px solid #ffffff14;border-radius:12px;background:#ffffff04}
+    .countdown-value{color:var(--text);font-size:21px;font-weight:560;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+    .countdown-name{color:var(--soft);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .countdown-sep{align-self:center;color:var(--gold-dim);font-size:16px;line-height:1}
+    .countdown-done{display:flex;align-items:center;gap:9px;width:max-content;max-width:100%;margin:9px 0 0;padding:10px 13px;border:1px solid #a8d6b440;border-radius:12px;background:#a8d6b40d;color:var(--green);font-size:13px;font-weight:600}
+    .countdown-done[hidden],.countdown[hidden]{display:none}
+    @media(max-width:680px){.countdown{width:100%}.countdown-unit{flex:1;min-width:0;padding:8px 4px 7px}.countdown-value{font-size:18px}.countdown-sep{display:none}}
     .hero-art{position:relative;isolation:isolate;overflow:hidden;min-height:0;aspect-ratio:16/10;border:1px solid #e4ca8a3d;border-radius:30px;background:#09090c;box-shadow:0 38px 100px #000b,0 0 70px #b18d4412,inset 0 1px #ffffff20}
 .blackhole-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.84) saturate(.9) contrast(1.08)}.stats{border-block:1px solid #ffffff12;background:linear-gradient(90deg,#ffffff03,#d7bb7b08,#ffffff03)}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}.stat{display:grid;gap:3px;padding:22px 23px;border-right:1px solid #ffffff12}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat strong{color:var(--gold-bright);font-size:23px;font-weight:550;letter-spacing:-.05em}.stat span{color:#b6b2aa;font-size:11px}
     .section{padding:100px 0}.section-head{max-width:710px;margin-bottom:35px}.section-kicker{margin-bottom:12px;color:var(--gold);font-size:10px;font-weight:750;letter-spacing:.18em;text-transform:uppercase}.section-head h2,.story h2{margin:0 0 13px;font-size:clamp(34px,4.5vw,54px);font-weight:540;line-height:1.06;letter-spacing:-.06em}.section-head p,.story p{max-width:650px;margin:0;color:#b6b2aa;font-size:15px;line-height:1.8}
@@ -110,6 +118,13 @@
         <p class="hero-copy">Explore curated profiles, browse 92 guidance cards and build a checklist that suits you. This browser preview uses sample PC details and never changes Windows.</p>
         <div class="hero-actions"><a class="button button-primary" href="VOID_Optimiser_Preview_Only_0.1.html" target="_blank" rel="noopener">Explore the preview <span class="arrow" aria-hidden="true">↗</span></a><a class="button button-secondary" href="#profiles">Discover profiles <span class="arrow" aria-hidden="true">↓</span></a></div>
         <div class="release-date"><span class="release-date-dot" aria-hidden="true"></span><span class="release-date-label">Planned release</span><time datetime="2027-01-20">20 January 2027</time></div>
+        <div class="countdown" id="release-countdown" role="timer" aria-live="off" aria-label="Time remaining until release">
+          <div class="countdown-unit"><span class="countdown-value" data-unit="days">--</span><span class="countdown-name">Days</span></div><span class="countdown-sep" aria-hidden="true">:</span>
+          <div class="countdown-unit"><span class="countdown-value" data-unit="hours">--</span><span class="countdown-name">Hours</span></div><span class="countdown-sep" aria-hidden="true">:</span>
+          <div class="countdown-unit"><span class="countdown-value" data-unit="minutes">--</span><span class="countdown-name">Mins</span></div><span class="countdown-sep" aria-hidden="true">:</span>
+          <div class="countdown-unit"><span class="countdown-value" data-unit="seconds">--</span><span class="countdown-name">Secs</span></div>
+        </div>
+        <p class="countdown-done" id="release-countdown-done" role="status" hidden><span class="release-date-dot" aria-hidden="true"></span>VOID Optimiser has launched. The wait is over.</p>
         <div class="hero-meta"><span>92 guidance cards</span><span>12 control areas</span><span>No Windows changes</span></div>
       </div>
       <div class="hero-art" aria-label="VOID Optimiser black-hole preview">
@@ -180,6 +195,25 @@
       goalFocus.replaceChildren(...choice.dataset.focus.split("|").map(label=>{const chip=document.createElement("span");chip.textContent=label;return chip}));
       requestAnimationFrame(()=>requestAnimationFrame(()=>goalDetail.classList.remove("is-changing")));
     }));
+    (()=>{
+      const releaseAt=Date.parse("2027-01-20T00:00:00Z");
+      const timer=document.querySelector("#release-countdown");
+      const done=document.querySelector("#release-countdown-done");
+      const fields=Object.fromEntries([...timer.querySelectorAll("[data-unit]")].map(el=>[el.dataset.unit,el]));
+      const pad=value=>String(value).padStart(2,"0");
+      const tick=()=>{
+        const remaining=releaseAt-Date.now();
+        if(remaining<=0){timer.hidden=true;done.hidden=false;return}
+        const total=Math.floor(remaining/1000);
+        fields.days.textContent=Math.floor(total/86400);
+        fields.hours.textContent=pad(Math.floor(total%86400/3600));
+        fields.minutes.textContent=pad(Math.floor(total%3600/60));
+        fields.seconds.textContent=pad(total%60);
+        setTimeout(tick,1000-(Date.now()%1000));
+      };
+      tick();
+    })();
+
   </script>
 </body>
 </html>
